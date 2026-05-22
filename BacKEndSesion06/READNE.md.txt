@@ -1,0 +1,16 @@
+READNE.md
+
+¿Qué atributos agregué para el movimiento y por qué?
+Modifiqué la clase Cuadrado agregando dos nuevos atributos en el constructor:
+ 
+1.self.vel_x: Es un número que controla qué tan rápido se mueve el cuadrado hacia los lados. Si es positivo, el cuadrado va hacia la derecha; si es negativo, va hacia la izquierda.
+
+2.self.vel_y: Es el número que controla el movimiento hacia arriba o hacia abajo. Si es positivo, baja; si es negativo, sube.
+
+¿Cómo funciona la lógica del rebote?
+Todo el truco está dentro del método desplazar_rebotar(). En cada fotograma, lo primero que hago es sumarle estas velocidades a las coordenadas x e y actuales del cuadrado para que cambie de posición continuamente. 
+
+Para el rebote, puse unas condiciones (if) que revisan si el cuadrado tocó alguno de los cuatro bordes de la ventana: 
+•Para los lados (Eje X): Si la posición del cuadrado es menor o igual a 0 (borde izquierdo), o si la posición más el ancho del cuadrado es mayor o igual a 600 (borde derecho), multiplico self.vel_x por -1. esto hace que si iba a la derecha, ahora vaya a la izquierda, y viceversa.
+•Para arriba y abajo (Eje Y): Hago exactamente lo mismo. Si choca con el techo (0) o si la posición más el alto del cuadrado pasa de 600 (el piso), multiplico self.vel_y por -1 para invertir su dirección.
+Al multiplicar por -1, la velocidad mantiene la misma fuerza pero cambia de sentido automáticamente, logrando ese efecto de rebote infinito que pide la actividad. 
